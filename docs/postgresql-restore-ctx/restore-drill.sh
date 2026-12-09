@@ -40,7 +40,8 @@ docker exec "$container" psql -h /ctx-socket -U postgres -Atc 'SHOW server_versi
 docker exec "$container" pg_dump --version
 docker exec "$container" pg_restore --version
 
-KS_PG_DSN="$SOURCE_DSN" python examples/engineering-workflow/run.py --record "$work/demo.json"
+# The pinned CTX fixture uses Python assertions to verify the seed data.
+PYTHONOPTIMIZE=0 KS_PG_DSN="$SOURCE_DSN" python examples/engineering-workflow/run.py --record "$work/demo.json"
 docker exec "$container" pg_dump -h /ctx-socket -U postgres --format=custom --dbname=ctx_source > "$work/ctx.dump"
 printf 'Custom archive created\n'
 
@@ -51,12 +52,14 @@ from ks.store import Store
 
 source = Store(os.environ["SOURCE_DSN"])
 current = source.get_operational_context("example", "dev")
-assert current["revision"] == 1
+if current["revision"] != 1:
+    raise SystemExit("Expected source revision 1 before the post-backup update")
 source.put_operational_context(
     "example", "dev", expected_revision=1, author="restore-drill",
     body=current["body"] | {"progress": "Written after the backup"},
 )
-assert source.get_operational_context("example", "dev")["revision"] == 2
+if source.get_operational_context("example", "dev")["revision"] != 2:
+    raise SystemExit("Expected source revision 2 after the post-backup update")
 print("Source context revision after backup: 2")
 PYTHON
 
@@ -74,16 +77,30 @@ import sys
 from ks.store import Store
 from ks.tasks import TaskBoard
 
+def require(condition, message):
+    if not condition:
+        raise SystemExit(f"Restore verification failed: {message}")
+
+
 baseline = json.loads(Path(sys.argv[1]).read_text())
 source = Store(os.environ["SOURCE_DSN"])
 restored = Store(os.environ["RESTORE_DSN"])
 expected = baseline["source"]
 namespace = baseline["namespace"]
 corpus = restored.resolve_active_for_namespace(namespace)
-assert corpus == source.resolve_active_for_namespace(namespace)
-assert corpus["corpus_id"] != restored.resolve_active_for_namespace("sample")["corpus_id"]
+require(
+    corpus == source.resolve_active_for_namespace(namespace),
+    "active corpus differs from source",
+)
+require(
+    corpus["corpus_id"] != restored.resolve_active_for_namespace("sample")["corpus_id"],
+    "namespaces share a corpus",
+)
 hit, = restored.search(corpus_id=corpus["corpus_id"], mode="fts", q="retry", limit=10)["hits"]
-assert hit["citation"] == expected["citation"]
+require(
+    hit["citation"] == expected["citation"],
+    "search citation differs from baseline",
+)
 fragment = restored.get_fragment(
     corpus_id=corpus["corpus_id"], repository=hit["repository"],
     commit_sha=hit["commit_sha"], path=hit["path"],
@@ -91,16 +108,38 @@ fragment = restored.get_fragment(
 )
 fixture = Path("examples/engineering-workflow/retry-policy.txt").read_text().splitlines()
 expected_lines = "\n".join(fixture[hit["start_line"] - 1 : hit["end_line"]])
-assert hashlib.sha256(expected_lines.encode("utf-8")).hexdigest() == expected["digest"] == fragment["content_hash"]
-assert fragment["citation"] == expected["citation"]
+fixture_digest = hashlib.sha256(expected_lines.encode("utf-8")).hexdigest()
+require(
+    fixture_digest == expected["digest"] == fragment["content_hash"],
+    "source fragment SHA-256 mismatch",
+)
+require(
+    fragment["citation"] == expected["citation"],
+    "fragment citation differs from baseline",
+)
 task_id = baseline["task"]["id"]
 task = TaskBoard(restored).get(namespace, task_id, history=True)
-assert task == TaskBoard(source).get(namespace, task_id, history=True)
-assert task["task"]["status"] == "blocked" and task["events"][0]["action"] == "block"
+require(
+    task == TaskBoard(source).get(namespace, task_id, history=True),
+    "restored task or history differs from source",
+)
+require(
+    task["task"]["status"] == "blocked" and task["events"][0]["action"] == "block",
+    "expected a blocked task with block as the latest event",
+)
 context = restored.get_operational_context(namespace, "dev")
-assert context["revision"] == 1 and context["body"]["progress"] is None
-assert expected["citation"] in context["body"]["confirmed_state"]["evidence_refs"]
-assert source.get_operational_context(namespace, "dev")["revision"] == 2
+require(
+    context["revision"] == 1 and context["body"]["progress"] is None,
+    "expected snapshot revision 1 without the post-backup update",
+)
+require(
+    expected["citation"] in context["body"]["confirmed_state"]["evidence_refs"],
+    "restored context is missing the citation",
+)
+require(
+    source.get_operational_context(namespace, "dev")["revision"] == 2,
+    "source no longer shows the post-backup revision",
+)
 print("Namespace: active corpus matches; second namespace points to its own corpus")
 print(f"Restored citation: {fragment['citation']}")
 print(f"Source content SHA-256: {fragment['content_hash']}")

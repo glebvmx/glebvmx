@@ -23,3 +23,11 @@ Source content SHA-256: 1a8464dd47b09e2e3a9b35260071c204dea051fdeba81e692a0abc7e
 Restored task: blocked, version 4, events: create, ready, claim, block
 Restored context: revision 1, citation preserved, post-backup update absent
 Restore verification: PASS
+
+Negative control, 9 December 2026. The expected SHA-256 in a copy of the
+pre-backup record was replaced with 64 zeros. The same verifier read the
+restored database with PYTHONOPTIMIZE set to 0 and then to 1.
+Restore verification failed: source fragment SHA-256 mismatch
+wrong-digest control optimize=0 exit=1
+Restore verification failed: source fragment SHA-256 mismatch
+wrong-digest control optimize=1 exit=1

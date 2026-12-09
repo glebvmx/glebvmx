@@ -64,6 +64,8 @@ Restored task: blocked, version 4, events: create, ready, claim, block
 Restored context: revision 1, citation preserved, post-backup update absent
 Restore verification: PASS</code></pre>
 
+      <p>I repeated the verifier with an incorrect expected SHA-256. It exited with status 1 in both standard and optimized Python. The HTTP 403 in the transcript came from the source demo. The checks against the restored database used CTX’s Store and TaskBoard.</p>
+
       <h2>Before reopening traffic in a real deployment</h2>
       <p>Take a checkpoint before changing the serving endpoint and keep writers fenced during recovery. Restore into a separate target and verify the backup version, corpus pointers, known citations, task and context revisions, and application readiness. Check roles, grants, and application configuration with the intended deployment identity. Reconcile writes after the backup point before routing traffic or handing over write access.</p>
       <p>The drill covers a logical snapshot of two synthetic namespaces. A deployment needs its own checks for recovery time, recovery point, cluster roles and grants, credentials, and traffic cutover. <a href="https://github.com/glebvmx/ctx/blob/v0.2.1/docs/operations.md">CTX operations guide</a> · <a href="https://glebvmx.github.io/ctx/quality/">CTX Release Quality Dashboard</a></p>
