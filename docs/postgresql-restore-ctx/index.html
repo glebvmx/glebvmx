@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible PostgreSQL 16 restore drill for CTX v0.2.1. Verify a namespace pointer, Git citation, task history, and the snapshot boundary before reopening traffic.">
+  <link rel="canonical" href="https://glebvmx.github.io/glebvmx/postgresql-restore-ctx/">
+  <title>How to Verify a PostgreSQL Restore Before Reopening Traffic | Gleb Orlioglo</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1.05rem/1.6 system-ui, sans-serif; margin: 0; }
+    main { max-width: 70ch; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    h2 { line-height: 1.25; margin-top: 2rem; }
+    pre { border: 1px solid GrayText; border-radius: 0.25rem; overflow: auto; padding: 0.75rem 1rem; }
+    li + li { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Breadcrumb"><a href="../">Engineering notes</a></nav>
+    <article>
+      <header>
+        <h1>How to Verify a PostgreSQL Restore Before Reopening Traffic</h1>
+        <p><a href="https://github.com/glebvmx">Gleb Orlioglo</a> · <time datetime="2026-12-08">8 December 2026</time></p>
+      </header>
+      <p>A successful <code>pg_restore</code> tells me that PostgreSQL loaded the archive. Before reopening traffic, I also want to know whether the application can read the intended state and which writes the backup contains.</p>
+      <p>In this drill I restored a logical backup of <a href="https://github.com/glebvmx/ctx/releases/tag/v0.2.1">CTX v0.2.1</a>. CTX stores its corpus pointers, source text and indexes, tasks, and operational context in PostgreSQL. Its public engineering workflow demo seeds two synthetic namespaces. One contains a blocked task and a Git citation that explains the decision. That gives the drill a known answer to recover.</p>
+
+      <h2>Reproduce the drill</h2>
+      <p>Use Bash, Git, Python 3.10 or newer with <code>venv</code>, and Docker on Linux. Save <a href="restore-drill.sh" download>restore-drill.sh</a> beside the checkout. The script starts a disposable PostgreSQL 16 container with networking disabled. It connects through a temporary Unix socket and creates separate source and restore databases inside the container.</p>
+      <pre><code>git clone --branch v0.2.1 --single-branch https://github.com/glebvmx/ctx.git
+cd ctx
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install '.[server]'
+bash ../restore-drill.sh</code></pre>
+      <p>The script checks the release commit, runs the demo, and writes a custom-format archive from <code>ctx_source</code>. It then advances the source context from revision 1 to 2. Finally, it restores the archive into the empty <code>ctx_restored</code> database in one transaction. The script uses these PostgreSQL commands.</p>
+      <pre><code>docker exec "$container" pg_dump -h /ctx-socket -U postgres \
+  --format=custom --dbname=ctx_source &gt; "$work/ctx.dump"
+# The script writes context revision 2 to ctx_source here.
+docker exec -i "$container" pg_restore -h /ctx-socket -U postgres \
+  --exit-on-error --single-transaction --dbname=ctx_restored &lt; "$work/ctx.dump"</code></pre>
+      <p>The script removes its container, volumes, and temporary archive on exit. The source dataset during the drill consists entirely of public fixtures. <a href="https://www.postgresql.org/docs/16/app-pgdump.html">pg_dump documentation</a> · <a href="https://www.postgresql.org/docs/16/app-pgrestore.html">pg_restore documentation</a></p>
+
+      <h2>What I checked after restore</h2>
+      <ol>
+        <li><strong>Namespace pointers.</strong> Resolve the active corpus through CTX’s Python store and compare it with the source database. Check that the second namespace resolves to a different corpus.</li>
+        <li><strong>Retrieval and evidence.</strong> Run a full-text search for <code>retry</code>, fetch the cited line range, and compare its SHA-256 with both the pre-backup result and the corresponding lines in the fixture shipped with the release.</li>
+        <li><strong>Task status and history.</strong> Read the task through CTX, compare all returned events with the source, and verify that the last action blocked the task.</li>
+        <li><strong>Snapshot boundary.</strong> The source now reports revision 2. The restored database must report revision 1, retain its evidence reference, and have no progress update from revision 2.</li>
+      </ol>
+
+      <h2>Observed result</h2>
+      <p>Run on an isolated Linux lab using CTX v0.2.1 and the PostgreSQL image digest in the script. <a href="restore-transcript.txt">Drill transcript (HTTP access logs omitted)</a></p>
+      <pre><code>PostgreSQL server: 16.16
+Custom archive created
+Source context revision after backup: 2
+pg_restore: exit 0
+Namespace: active corpus matches; second namespace points to its own corpus
+Restored citation: sample-org/example-guide:retry-policy.txt:1-3@9ca732d0478e480906b465d4bc89719d9ceff13b
+Source content SHA-256: 1a8464dd47b09e2e3a9b35260071c204dea051fdeba81e692a0abc7ee0eefca7
+Restored task: blocked, version 4, events: create, ready, claim, block
+Restored context: revision 1, citation preserved, post-backup update absent
+Restore verification: PASS</code></pre>
+
+      <p>I repeated the verifier with an incorrect expected SHA-256. It exited with status 1 in both standard and optimized Python. The HTTP 403 in the transcript came from the source demo. The checks against the restored database used CTX’s Store and TaskBoard.</p>
+
+      <h2>Before reopening traffic in a real deployment</h2>
+      <p>Take a checkpoint before changing the serving endpoint and keep writers fenced during recovery. Restore into a separate target and verify the backup version, corpus pointers, known citations, task and context revisions, and application readiness. Check roles, grants, and application configuration with the intended deployment identity. Reconcile writes after the backup point before routing traffic or handing over write access.</p>
+      <p>The drill covers a logical snapshot of two synthetic namespaces. A deployment needs its own checks for recovery time, recovery point, cluster roles and grants, credentials, and traffic cutover. <a href="https://github.com/glebvmx/ctx/blob/v0.2.1/docs/operations.md">CTX operations guide</a> · <a href="https://glebvmx.github.io/ctx/quality/">CTX Release Quality Dashboard</a></p>
+    </article>
+  </main>
+</body>
+</html>
