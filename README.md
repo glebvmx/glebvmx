@@ -1,4 +1,6 @@
-# Gleb Orlioglo
+# Gleb Orlioglo / Глеб Орлиогло
+
+[Engineering website](https://glebvmx.github.io/) · [Русская версия](https://glebvmx.github.io/ru/)
 
 Senior Site Reliability Engineer (SRE) and Platform Engineer working on Linux, networking, virtualization and distributed systems.
 
@@ -6,10 +8,15 @@ Senior Site Reliability Engineer (SRE) and Platform Engineer working on Linux, n
 
 CTX stores project tasks and decisions in PostgreSQL. Search results point to exact lines in a Git commit.
 
-[Architecture](https://github.com/glebvmx/ctx/blob/main/docs/architecture.md) · [Recovery guide](https://github.com/glebvmx/ctx/blob/main/docs/operations.md) · [Releases](https://github.com/glebvmx/ctx/releases) · [Release Quality Dashboard](https://glebvmx.github.io/ctx/quality/)
+[Project overview](https://glebvmx.github.io/projects/ctx/) · [Documentation](https://glebvmx.github.io/ctx/docs/) · [Architecture](https://github.com/glebvmx/ctx/blob/main/docs/architecture.md) · [Recovery guide](https://github.com/glebvmx/ctx/blob/main/docs/operations.md) · [Releases](https://github.com/glebvmx/ctx/releases) · [Release Quality Dashboard](https://glebvmx.github.io/ctx/quality/)
 
 ## [LLM Bench](https://github.com/glebvmx/llm-bench)
 
 LLM Bench runs DevOps and SRE tasks against API-hosted and local models and checks their output with Terraform, Kubernetes and Go tools.
 
-[Evaluation methodology](https://github.com/glebvmx/llm-bench/blob/main/docs/architecture.md) · [Sample local run](https://glebvmx.github.io/llm-bench/sample-report.html)
+[Project overview](https://glebvmx.github.io/projects/llm-bench/) · [Evaluation methodology](https://github.com/glebvmx/llm-bench/blob/main/docs/architecture.md) · [Sample local run](https://glebvmx.github.io/llm-bench/sample-report.html)
+
+## Engineering articles
+
+- [Why I Built CTX: Persistent Engineering Context for AI Agents](https://glebvmx.github.io/articles/why-ctx/)
+- [Evaluating LLMs on Real Infrastructure Engineering Tasks](https://glebvmx.github.io/articles/evaluating-llms/)
