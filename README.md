@@ -1,27 +1,27 @@
-# Gleb Orlioglo / Глеб Орлиогло
+# Gleb Orlioglo
 
-[Engineering website](https://glebvmx.github.io/) · [Русская версия](https://glebvmx.github.io/ru/)
+**Senior SRE / Platform Engineer** · [Website](https://glebvmx.github.io/) · [RU](https://glebvmx.github.io/ru/)
 
-Senior Site Reliability Engineer (SRE) and Platform Engineer working on Linux, networking, virtualization and distributed systems.
+My systems engineering work spans Linux networking, virtualization and formal verification.
 
-## Engineering projects
+## Infrastructure
 
-- [CLAVIRT](https://glebvmx.github.io/projects/clavirt/) manages KVM virtual machines. The project page covers the control plane, migration and recovery.
-- [HOP NOS](https://glebvmx.github.io/projects/hop-nos/) is a Linux network operating system with a Go userland. The project page covers kernel qualification and A/B boot tests.
+- [CLAVIRT](https://github.com/glebvmx/clavirt) — Go control plane for QEMU/KVM via libvirt. [Read-only demo](https://github.com/glebvmx/clavirt#try-the-project)
+- [HOP NOS](https://glebvmx.github.io/projects/hop-nos/) — Linux network OS with a Go userland and A/B kernel rollback.
 
-## [CTX](https://github.com/glebvmx/ctx)
+## Systems Research & Formal Verification
 
-CTX stores project tasks and decisions in PostgreSQL. Search results point to exact lines in a Git commit.
+- [rattle-rnd](https://github.com/glebvmx/rattle-rnd) decodes LZ4 blocks. [AnTT proofs](https://github.com/glebvmx/rattle-rnd/blob/main/docs/VERIFICATION.md) show that buffer reuse preserves the output. [Reproducible benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md)
+- [rattle-acl-engine](https://github.com/glebvmx/rattle-acl-engine) checks IPv4 ACL changes with [AnTT proofs and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/verification.md). [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
 
-[Project overview](https://glebvmx.github.io/projects/ctx/) · [Documentation](https://glebvmx.github.io/ctx/docs/) · [Architecture](https://github.com/glebvmx/ctx/blob/main/docs/architecture.md) · [Recovery guide](https://github.com/glebvmx/ctx/blob/main/docs/operations.md) · [Releases](https://github.com/glebvmx/ctx/releases) · [Release Quality Dashboard](https://glebvmx.github.io/ctx/quality/)
+## Engineering Tools
 
-## [LLM Bench](https://github.com/glebvmx/llm-bench)
+- [CTX](https://github.com/glebvmx/ctx) links engineering decisions to exact lines in Git commits.
+- [LLM Bench](https://github.com/glebvmx/llm-bench) validates model-generated Terraform configurations, Kubernetes manifests and Go code.
 
-LLM Bench runs DevOps and SRE tasks against API-hosted and local models and checks their output with Terraform, Kubernetes and Go tools.
+## Engineering Articles
 
-[Project overview](https://glebvmx.github.io/projects/llm-bench/) · [Evaluation methodology](https://github.com/glebvmx/llm-bench/blob/main/docs/architecture.md) · [Sample local run](https://glebvmx.github.io/llm-bench/sample-report.html)
-
-## Engineering articles
-
-- [Persistent Engineering Context for AI Agents with CTX](https://glebvmx.github.io/articles/why-ctx/)
-- [Evaluating LLMs on Real Infrastructure Engineering Tasks](https://glebvmx.github.io/articles/evaluating-llms/)
+- [EN](https://glebvmx.github.io/articles/rattle-strict-lz4/) · [RU](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/) — Strict LZ4 decoding (interactive)
+- [EN](https://glebvmx.github.io/articles/rattle-decode-into/) · [RU](https://glebvmx.github.io/ru/articles/rattle-decode-into/) — One buffer, many LZ4 blocks
+- [EN](https://glebvmx.github.io/articles/why-ctx/) · [RU](https://glebvmx.github.io/ru/articles/why-ctx/) — Persistent context for AI agents
+- [EN](https://glebvmx.github.io/articles/evaluating-llms/) · [RU](https://glebvmx.github.io/ru/articles/evaluating-llms/) — LLMs on infrastructure tasks
