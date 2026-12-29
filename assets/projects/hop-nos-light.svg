@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="166" viewBox="-5 -6 400 166" role="img" aria-labelledby="title description" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="title">HOP NOS — Network OS</title>
+  <desc id="description">Route traffic, apply network policies and roll back a failed kernel boot.</desc>
+  <rect x=".5" y=".5" width="389" height="153" rx="11" fill="#f7fbff" stroke="#cbd7e2"/>
+  <path d="M295 16h80m-80 16h80m-80 16h80m-80 16h80m-80 16h80M303 8v80M319 8v80M335 8v80M351 8v80M367 8v80" stroke="#125eac" opacity=".09"/>
+  <path transform="translate(311 20)" stroke="#125eac" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 18h16v12H16z M24 18V5m-5 5 5-5 5 5M24 30v13m-5-5 5 5 5-5M16 24H3l5-5M3 24l5 5M32 24h13l-5-5m5 5-5 5M20 24h1m5 0h2"/>
+  <text x="22" y="31" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-weight="600" font-size="11.5" letter-spacing="1.1" fill="#125eac">NETWORK OS</text>
+  <text x="21" y="66" font-weight="650" font-size="22" fill="#122a42">HOP NOS</text>
+  <text font-size="15.5" fill="#354960" x="22" y="101">Route traffic, apply network policies<tspan x="22" dy="22">and roll back a failed kernel boot.</tspan></text>
+  <path d="M350 129l13-13m-11 0h11v11" stroke="#52667b" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+</svg>
