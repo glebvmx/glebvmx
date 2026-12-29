@@ -1,27 +1,43 @@
-# Gleb Orlioglo
+# ![Gleb Orlioglo · Senior SRE & Platform Engineer](assets/network.svg)
 
-**Senior SRE / Platform Engineer** · [Website](https://glebvmx.github.io/) · [RU](https://glebvmx.github.io/ru/)
+[Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](https://glebvmx.github.io/ru/)
 
-My systems engineering work spans Linux networking, virtualization and formal verification.
+I'm Gleb Orlioglo, a **Senior SRE and Platform Engineer**. My work spans infrastructure engineering, operating systems, networking, virtualization and systems programming.
 
-## Infrastructure
+I develop **[CLAVIRT](https://github.com/glebvmx/clavirt)**, a virtualization management platform, and **[HOP NOS](https://glebvmx.github.io/projects/hop-nos/)**, a Linux-based network operating system.
 
-- [CLAVIRT](https://github.com/glebvmx/clavirt) — Go control plane for QEMU/KVM via libvirt. [Read-only demo](https://github.com/glebvmx/clavirt#try-the-project)
-- [HOP NOS](https://glebvmx.github.io/projects/hop-nos/) — Linux network OS with a Go userland and A/B kernel rollback.
+I maintain an independent research lab where I explore performance optimization, programming languages and formal verification.
 
-## Systems Research & Formal Verification
+## Infrastructure & operating systems
 
-- [rattle-rnd](https://github.com/glebvmx/rattle-rnd) decodes LZ4 blocks. [AnTT proofs](https://github.com/glebvmx/rattle-rnd/blob/main/docs/VERIFICATION.md) show that buffer reuse preserves the output. [Reproducible benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md)
-- [rattle-acl-engine](https://github.com/glebvmx/rattle-acl-engine) checks IPv4 ACL changes with [AnTT proofs and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/verification.md). [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
+**[CLAVIRT](https://github.com/glebvmx/clavirt)** manages QEMU/KVM virtual machines through libvirt. The [read-only demo](https://github.com/glebvmx/clavirt#try-the-project) shows the control plane at work. The [Terraform example](https://glebvmx.github.io/projects/clavirt/#managed-services) shows how to connect an application to a private database in a local plan.
 
-## Engineering Tools
+**[HOP NOS](https://glebvmx.github.io/projects/hop-nos/)** manages routing and network policy. It boots a new kernel on a trial basis and keeps the last confirmed image available for rollback. [System architecture](https://glebvmx.github.io/projects/hop-nos/#architecture)
 
-- [CTX](https://github.com/glebvmx/ctx) links engineering decisions to exact lines in Git commits.
-- [LLM Bench](https://github.com/glebvmx/llm-bench) validates model-generated Terraform configurations, Kubernetes manifests and Go code.
+## Systems programming & formal verification
 
-## Engineering Articles
+- **[blood-lz4](https://github.com/glebvmx/blood-lz4)** — an LZ4 block decoder with [comparative benchmarks](https://github.com/glebvmx/blood-lz4/blob/main/results/v0.1.2/matrix/summary.md). A 56-byte match distance turned out to matter.
+- **[rattle-rnd](https://github.com/glebvmx/rattle-rnd)** — an LZ4 decoder that reuses its output buffer. [AnTT proofs](https://github.com/glebvmx/rattle-rnd/blob/main/docs/VERIFICATION.md) cover output equivalence. [Reproduce the benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md).
+- **[rattle-acl-engine](https://github.com/glebvmx/rattle-acl-engine)** — checks IPv4 policy changes and produces a packet that demonstrates a violation. [Proofs and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/verification.md) · [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
 
-- [EN](https://glebvmx.github.io/articles/rattle-strict-lz4/) · [RU](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/) — Strict LZ4 decoding (interactive)
-- [EN](https://glebvmx.github.io/articles/rattle-decode-into/) · [RU](https://glebvmx.github.io/ru/articles/rattle-decode-into/) — One buffer, many LZ4 blocks
-- [EN](https://glebvmx.github.io/articles/why-ctx/) · [RU](https://glebvmx.github.io/ru/articles/why-ctx/) — Persistent context for AI agents
-- [EN](https://glebvmx.github.io/articles/evaluating-llms/) · [RU](https://glebvmx.github.io/ru/articles/evaluating-llms/) — LLMs on infrastructure tasks
+## AI engineering
+
+- [CTX](https://github.com/glebvmx/ctx) preserves engineering decisions across agent sessions and traces them to lines in specific Git commits.
+- [LLM Bench](https://github.com/glebvmx/llm-bench) evaluates models on infrastructure tasks using validators for Terraform, Kubernetes and Go. [Sample report](https://glebvmx.github.io/llm-bench/sample-report.html)
+
+## Backup & recovery
+
+[gitlab-restic-drive](https://github.com/glebvmx/gitlab-restic-drive) stores encrypted GitLab backups in Google Drive using Restic and verifies the data during transfer.
+
+## Selected writing
+
+- [How a 56-byte gap changed LZ4 decoding in Blood](https://glebvmx.github.io/articles/blood-lz4/) · [RU](https://glebvmx.github.io/ru/articles/blood-lz4/)
+- [Strict LZ4 decoding, an interactive walkthrough](https://glebvmx.github.io/articles/rattle-strict-lz4/) · [RU](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/)
+- [One buffer, many LZ4 blocks](https://glebvmx.github.io/articles/rattle-decode-into/) · [RU](https://glebvmx.github.io/ru/articles/rattle-decode-into/)
+- [Persistent context for AI agents](https://glebvmx.github.io/articles/why-ctx/) · [RU](https://glebvmx.github.io/ru/articles/why-ctx/)
+- [Evaluating LLMs on infrastructure tasks](https://glebvmx.github.io/articles/evaluating-llms/) · [RU](https://glebvmx.github.io/ru/articles/evaluating-llms/)
+
+## Forks
+
+- **Programming languages** · [Rattle](https://github.com/glebvmx/rattle) is an independently maintained fork of [anthropics/rattle](https://github.com/anthropics/rattle).
+- **Security research** · [ARTEX](https://github.com/glebvmx/artex) is a fork of [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX), the community continuation of `Autumn-27/ARTEX`.
