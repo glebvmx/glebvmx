@@ -1,6 +1,6 @@
 # ![Gleb Orlioglo · Senior SRE & Platform Engineer](assets/network.svg)
 
-[Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](https://glebvmx.github.io/ru/)
+[Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](README.ru.md)
 
 I'm Gleb Orlioglo, a **Senior SRE and Platform Engineer**. I work on infrastructure, operating systems, networks and virtualization. I develop **[CLAVIRT](https://github.com/glebvmx/clavirt)** and **[HOP NOS](https://glebvmx.github.io/projects/hop-nos/)**.
 
