@@ -22,12 +22,12 @@ I maintain an independent research lab where I explore performance optimization,
 
 ## AI engineering
 
-- [CTX](https://github.com/glebvmx/ctx) preserves engineering decisions across agent sessions and traces them to lines in specific Git commits.
+- [CTX](https://github.com/glebvmx/ctx) preserves engineering decisions across agent sessions and traces them to lines in specific Git commits. [Docs](https://glebvmx.github.io/ctx/docs/) · [RU](https://glebvmx.github.io/ctx/ru/docs/)
 - [LLM Bench](https://github.com/glebvmx/llm-bench) evaluates models on infrastructure tasks using validators for Terraform, Kubernetes and Go. [Sample report](https://glebvmx.github.io/llm-bench/sample-report.html)
 
 ## Backup & recovery
 
-[gitlab-restic-drive](https://github.com/glebvmx/gitlab-restic-drive) stores encrypted GitLab backups in Google Drive using Restic and verifies the data during transfer.
+[gitlab-restic-drive](https://github.com/glebvmx/gitlab-restic-drive) stores encrypted GitLab backups in Google Drive using Restic and verifies the data during transfer. [Guide](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md) · [RU](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.ru.md)
 
 ## Selected writing
 
