@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="166" viewBox="-5 -6 400 166" xml:lang="ru" role="img" aria-labelledby="title description" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="title">LLM Bench — Оценка моделей</title>
+  <desc id="description">Проверяет, как языковые модели решают задачи SRE и DevOps.</desc>
+  <rect x=".5" y=".5" width="389" height="153" rx="11" fill="#101924" stroke="#30363d"/>
+  <path d="M295 16h80m-80 16h80m-80 16h80m-80 16h80m-80 16h80M303 8v80M319 8v80M335 8v80M351 8v80M367 8v80" stroke="#78bbff" opacity=".09"/>
+  <path transform="translate(311 20)" stroke="#78bbff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 41h38M9 35v-9h6v9Zm12 0V16h6v19Zm12 0V6h6v29ZM6 16l9-8 5 1 5-6"/>
+  <text x="22" y="31" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-weight="600" font-size="11.5" letter-spacing="1.1" fill="#78bbff">ОЦЕНКА МОДЕЛЕЙ</text>
+  <text x="21" y="66" font-weight="650" font-size="22" fill="#eff7ff">LLM Bench</text>
+  <text font-size="15.5" fill="#c4d2e1" x="22" y="101">Проверяет, как языковые модели<tspan x="22" dy="22">решают задачи SRE и DevOps.</tspan></text>
+  <path d="M350 129l13-13m-11 0h11v11" stroke="#98adbf" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+</svg>

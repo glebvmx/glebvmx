@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="166" viewBox="-5 -6 400 166" xml:lang="ru" role="img" aria-labelledby="title description" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="title">CLAVIRT — Виртуализация</title>
+  <desc id="description">Управляет виртуальными машинами QEMU/KVM через libvirt.</desc>
+  <rect x=".5" y=".5" width="389" height="153" rx="11" fill="#101924" stroke="#30363d"/>
+  <path d="M295 16h80m-80 16h80m-80 16h80m-80 16h80m-80 16h80M303 8v80M319 8v80M335 8v80M351 8v80M367 8v80" stroke="#62e5ce" opacity=".09"/>
+  <path transform="translate(311 20)" stroke="#62e5ce" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 10 24 2 42 10 24 18Z M6 10v12l18 8 18-8V10M24 18v12M6 27l18 8 18-8v9l-18 8-18-8ZM11 19l6 3m-6 12 6 3"/>
+  <text x="22" y="31" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-weight="600" font-size="11.5" letter-spacing="1.1" fill="#62e5ce">ВИРТУАЛИЗАЦИЯ</text>
+  <text x="21" y="66" font-weight="650" font-size="22" fill="#eff7ff">CLAVIRT</text>
+  <text font-size="15.5" fill="#c4d2e1" x="22" y="101">Управляет виртуальными машинами<tspan x="22" dy="22">QEMU/KVM через libvirt.</tspan></text>
+  <path d="M350 129l13-13m-11 0h11v11" stroke="#98adbf" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+</svg>
