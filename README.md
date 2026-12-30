@@ -2,11 +2,12 @@
 
 [Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](README.ru.md)
 
-I'm Gleb Orlioglo, a **Senior SRE and Platform Engineer** working on operating systems, networks and virtualization.
+Gleb Orlioglo — **Senior SRE, Platform Engineer** and Rattler maintainer.<br>
+Operating systems, networking and virtualization.
 
 ## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
 
-I maintain Rattler, an independent research fork of [Anthropic’s Rattle](https://github.com/anthropics/rattle). My research focuses on systems programming and formally verified networking. I use AnTT to verify packet processing and study how to integrate these components into [HOP NOS](https://glebvmx.github.io/projects/hop-nos/).
+Rattler is an independent fork of [Anthropic’s Rattle](https://github.com/anthropics/rattle). Research areas include systems programming, formal verification of packet processing with AnTT and potential integration with [HOP NOS](https://glebvmx.github.io/projects/hop-nos/).
 
 [Language guide](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Verification](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [Fork history](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
 
