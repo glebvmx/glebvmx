@@ -63,20 +63,14 @@ Each status applies only to the linked properties under their stated assumptions
 
 </details>
 
-## Selected writing
+## Articles
 
 - [Why Rattle decoded a repetitive LZ4 block 9.7× faster](https://glebvmx.github.io/articles/rattle-lz4-forwarding/) · [RU](https://glebvmx.github.io/ru/articles/rattle-lz4-forwarding/)
 - [How a 56-byte gap changed LZ4 decoding in Blood](https://glebvmx.github.io/articles/blood-lz4/) · [RU](https://glebvmx.github.io/ru/articles/blood-lz4/)
-
-<details>
-<summary>More articles in English and Russian</summary>
-
 - [Strict LZ4 decoding, an interactive walkthrough](https://glebvmx.github.io/articles/rattle-strict-lz4/) · [RU](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/)
 - [One buffer, many LZ4 blocks](https://glebvmx.github.io/articles/rattle-decode-into/) · [RU](https://glebvmx.github.io/ru/articles/rattle-decode-into/)
 - [Persistent context for AI agents](https://glebvmx.github.io/articles/why-ctx/) · [RU](https://glebvmx.github.io/ru/articles/why-ctx/)
 - [Evaluating LLMs on infrastructure tasks](https://glebvmx.github.io/articles/evaluating-llms/) · [RU](https://glebvmx.github.io/ru/articles/evaluating-llms/)
-
-</details>
 
 ## Forks
 

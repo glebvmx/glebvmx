@@ -63,20 +63,14 @@ Rattler — независимый форк [языка Rattle от Anthropic](h
 
 </details>
 
-## Избранные статьи
+## Статьи
 
 - [Как декодер LZ4 на Rattle ускорился в 9,7 раза на блоке с повторами](https://glebvmx.github.io/ru/articles/rattle-lz4-forwarding/) · [EN](https://glebvmx.github.io/articles/rattle-lz4-forwarding/)
 - [Как расстояние в 56 байтов повлияло на распаковку LZ4 в Blood](https://glebvmx.github.io/ru/articles/blood-lz4/) · [EN](https://glebvmx.github.io/articles/blood-lz4/)
-
-<details>
-<summary>Ещё статьи на русском и английском</summary>
-
 - [Два блока LZ4, один результат. Почему один из них неверен?](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/) · [EN](https://glebvmx.github.io/articles/rattle-strict-lz4/)
 - [Декодер LZ4 на Rattle — один буфер для многих блоков](https://glebvmx.github.io/ru/articles/rattle-decode-into/) · [EN](https://glebvmx.github.io/articles/rattle-decode-into/)
 - [Как CTX сохраняет инженерный контекст между сессиями ИИ-агентов](https://glebvmx.github.io/ru/articles/why-ctx/) · [EN](https://glebvmx.github.io/articles/why-ctx/)
 - [Оценка языковых моделей на задачах инфраструктуры](https://glebvmx.github.io/ru/articles/evaluating-llms/) · [EN](https://glebvmx.github.io/articles/evaluating-llms/)
-
-</details>
 
 ## Форки
 
