@@ -2,12 +2,12 @@
 
 [Сайт](https://glebvmx.github.io/ru/) · [Проекты](https://glebvmx.github.io/ru/projects/) · [Статьи](https://glebvmx.github.io/ru/articles/) · [Обо мне](https://glebvmx.github.io/ru/about/) · [English](https://github.com/glebvmx)
 
-Глеб Орлиогло — **Senior SRE и платформенный инженер**<br>
+Глеб Орлиогло — **Senior SRE, платформенный инженер** и мейнтейнер Rattler.<br>
 Операционные системы, сети и виртуализация.
 
 ## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
 
-Rattler — независимый форк [Rattle](https://github.com/anthropics/rattle), языка системного программирования от Anthropic. Основные направления исследований — формальная верификация сетевого кода с помощью AnTT и возможности его интеграции с [HOP NOS](https://glebvmx.github.io/ru/projects/hop-nos/).
+Rattler — независимый форк [языка Rattle от Anthropic](https://github.com/anthropics/rattle). Направления исследований — системное программирование, формальная проверка обработки пакетов с помощью AnTT и возможная интеграция с [HOP NOS](https://glebvmx.github.io/ru/projects/hop-nos/).
 
 [Руководство по языку](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Верификация](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [История форка](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
 
