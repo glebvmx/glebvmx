@@ -2,19 +2,44 @@
 
 [Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](README.ru.md)
 
-I'm Gleb Orlioglo, a **Senior SRE and Platform Engineer**. I work on infrastructure, operating systems, networks and virtualization. I develop **[CLAVIRT](https://github.com/glebvmx/clavirt)** and **[HOP NOS](https://glebvmx.github.io/projects/hop-nos/)**.
+I'm Gleb Orlioglo, a **Senior SRE and Platform Engineer** working on operating systems, networks and virtualization.
 
-In my independent research lab, I explore systems programming, performance optimization and formal verification.
+## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
 
-## Projects
+I maintain Rattler, an independent research fork of [Anthropic’s Rattle](https://github.com/anthropics/rattle). My research focuses on systems programming and formally verified networking. I use AnTT to verify packet processing and study how to integrate these components into [HOP NOS](https://glebvmx.github.io/projects/hop-nos/).
+
+[Language guide](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Verification](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [Fork history](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
+
+### Built with Rattler — Formal Verification
+
+Each status applies only to the linked properties under their stated assumptions.
+
+| Project | Domain | Verified properties | Status |
+| --- | --- | --- | --- |
+| [rattler-switch](https://github.com/glebvmx/rattler-switch) | Ethernet | [One copy per eligible port](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/bridge/proofs/Pipeline.antt#L265-L332) · [16 core properties](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/PROOFS.md) | Verified |
+| [rattler-stp](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Acyclicity and recovery after a single link failure](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
+| [rattler-lean](https://github.com/glebvmx/rattler-lean) | Static STP | [Convergence bound](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/docs/theorem.md) in [Lean 4](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/lean/STP/Proof.lean#L97-L116) and [AnTT](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/antt/src/Proof.antt#L79-L91) | Verified |
+| [rattler-arp](https://github.com/glebvmx/rattler-arp) | ARP | [28-byte codec round trip](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Codec.antt), [indexed cache equivalence](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Indexed.antt#L85-L88) · [45 obligations](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md#obligations) | Verified |
+| [rattler-ip](https://github.com/glebvmx/rattler-ip) | IPv4/IPv6 | [Longest prefix match](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/specs/Search.antt), [reassembly of complete fragment sets](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/PROOFS.md#packet-and-route-proofs-through-06) | Verified |
+| [rattler-bgp](https://github.com/glebvmx/rattler-bgp) | BGP | — | [Planned](https://github.com/glebvmx/rattler-bgp/blob/90788a9294456b451a3af5954b04b24c59bfaaca/PROOFS.md) |
+| [rattle-acl-engine](https://github.com/glebvmx/rattle-acl-engine) | IPv4 ACL | [Policy coverage and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/2db62532f3745fd6a5d6f7f42ecd013114816cdd/checks/proofs/Coverage.antt#L259-L277) | Verified |
+| [rattle-rnd](https://github.com/glebvmx/rattle-rnd) | LZ4 | [Strict decoding rules](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/specs/Trace.antt#L274-L314), [model equivalence with 0.1.4](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/docs/VERIFICATION.md#compatibility-with-014) | Verified |
+
+<details>
+<summary>Proof scope and toolchain</summary>
+
+- The six implementation studies use the [preserved Anthropic Rattle compiler](https://github.com/glebvmx/rattler/blob/d02b2e56673c5f1bb1422342b45fdbc02d642bc8/docs/ECOSYSTEM.md#built-with-rattler) (control A). Counts refer to named entries in each project's proof record.
+- The switch proofs cover VLAN membership and port isolation. STP recovery assumes stable roles and timely events. IP reassembly requires each fragment from a successful split to arrive exactly once, unchanged.
+- **Partial** · For [variable-width ARP](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md?plain=1#L69), AnTT checks sizes and field boundaries. The general round trip has test coverage only.
+
+</details>
+
+## Other projects
 
 <p align="center">
 <a href="https://github.com/glebvmx/clavirt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/clavirt-dark.svg"><img src="assets/projects/clavirt-light.svg" width="390" alt="CLAVIRT — Manage QEMU/KVM virtual machines through libvirt."></picture></a>
 <a href="https://glebvmx.github.io/projects/hop-nos/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/hop-nos-dark.svg"><img src="assets/projects/hop-nos-light.svg" width="390" alt="HOP NOS — Route traffic, apply network policies and roll back a failed kernel boot."></picture></a>
 <a href="https://github.com/glebvmx/blood-lz4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/blood-lz4-dark.svg"><img src="assets/projects/blood-lz4-light.svg" width="390" alt="blood-lz4 — Compare LZ4 block decoders on the same inputs and trace a 56-byte gap."></picture></a>
-<a href="https://github.com/glebvmx/rattler-lean"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/rattler-lean-dark.svg"><img src="assets/projects/rattler-lean-light.svg" width="390" alt="rattler-lean — When does STP converge? Compare proofs in Lean 4 and AnTT."></picture></a>
-<a href="https://github.com/glebvmx/rattle-rnd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/rattle-rnd-dark.svg"><img src="assets/projects/rattle-rnd-light.svg" width="390" alt="rattle-rnd — Reuse one output buffer across LZ4 blocks and verify the decoded bytes."></picture></a>
-<a href="https://github.com/glebvmx/rattle-acl-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/rattle-acl-engine-dark.svg"><img src="assets/projects/rattle-acl-engine-light.svg" width="390" alt="rattle-acl-engine — Compare IPv4 access policies and see which packet violates a constraint."></picture></a>
 <a href="https://github.com/glebvmx/gitlab-restic-drive"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/gitlab-restic-drive-dark.svg"><img src="assets/projects/gitlab-restic-drive-light.svg" width="390" alt="gitlab-restic-drive — Encrypt GitLab backups with Restic and verify them on Google Drive."></picture></a>
 <a href="https://github.com/glebvmx/ctx"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/ctx-dark.svg"><img src="assets/projects/ctx-light.svg" width="390" alt="CTX — Keep decisions across agent sessions with citations tied to Git commits."></picture></a>
 <a href="https://github.com/glebvmx/llm-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/llm-bench-dark.svg"><img src="assets/projects/llm-bench-light.svg" width="390" alt="LLM Bench — Evaluate models on infrastructure tasks with automated validators."></picture></a>
@@ -23,14 +48,14 @@ In my independent research lab, I explore systems programming, performance optim
 **CTX docs** &nbsp; [EN](https://glebvmx.github.io/ctx/docs/) · [RU](https://glebvmx.github.io/ctx/ru/docs/) &nbsp; &nbsp; **GitLab backup guide** &nbsp; [EN](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md) · [RU](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.ru.md)
 
 <details>
-<summary>Demos, architecture, benchmarks and proofs</summary>
+<summary>Demos, architecture and benchmarks</summary>
 
 - CLAVIRT · [Read-only demo](https://github.com/glebvmx/clavirt#try-the-project) · [Terraform example](https://glebvmx.github.io/projects/clavirt/#managed-services)
 - HOP NOS · [System architecture](https://glebvmx.github.io/projects/hop-nos/#architecture)
 - blood-lz4 · [Comparative benchmarks](https://github.com/glebvmx/blood-lz4/blob/main/results/v0.1.2/matrix/summary.md)
-- rattler-lean · [STP convergence theorem](https://github.com/glebvmx/rattler-lean/blob/main/docs/theorem.md) · [Verification benchmarks](https://github.com/glebvmx/rattler-lean/blob/main/results/v0.1.0/summary.md)
-- rattle-rnd · [AnTT proofs](https://github.com/glebvmx/rattle-rnd/blob/main/docs/VERIFICATION.md) · [Reproduce the benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md)
-- rattle-acl-engine · [Proofs and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/verification.md) · [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
+- rattler-lean · [Verification benchmarks](https://github.com/glebvmx/rattler-lean/blob/main/results/v0.1.0/summary.md)
+- rattle-rnd · [Reproduce the benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md)
+- rattle-acl-engine · [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
 - LLM Bench · [Sample report](https://glebvmx.github.io/llm-bench/sample-report.html)
 
 </details>
@@ -52,5 +77,5 @@ In my independent research lab, I explore systems programming, performance optim
 
 ## Forks
 
-- **Programming languages** · [Rattle](https://github.com/glebvmx/rattle) is an independently maintained fork of [anthropics/rattle](https://github.com/anthropics/rattle).
+- **Experimental** · [rattle-registry](https://github.com/glebvmx/rattle-registry) is a fork of the [community package registry](https://github.com/papaonlegs/rattle-registry). Its [scanner lemma](https://github.com/glebvmx/rattle-registry/blob/987fd1acf5a665304ed5096c8030ea111ecd7106/tools/scan/proofs/VerdictLaws.antt#L37-L38) has no published check in this fork.
 - **Security research** · [ARTEX](https://github.com/glebvmx/artex) is a fork of [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX), the community continuation of `Autumn-27/ARTEX`.
