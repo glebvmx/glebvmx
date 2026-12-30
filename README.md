@@ -17,7 +17,7 @@ Each status applies only to the linked properties under their stated assumptions
 | Project | Domain | Verified properties | Status |
 | --- | --- | --- | --- |
 | [rattler-switch](https://github.com/glebvmx/rattler-switch) | Ethernet | [One copy per eligible port](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/bridge/proofs/Pipeline.antt#L265-L332) · [16 core properties](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/PROOFS.md) | Verified |
-| [rattler-stp](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Acyclicity and recovery after a single link failure](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
+| [rattler-stp](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Acyclicity and conditional recovery after one tree link fails](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
 | [rattler-lean](https://github.com/glebvmx/rattler-lean) | Static STP | [Convergence bound](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/docs/theorem.md) in [Lean 4](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/lean/STP/Proof.lean#L97-L116) and [AnTT](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/antt/src/Proof.antt#L79-L91) | Verified |
 | [rattler-arp](https://github.com/glebvmx/rattler-arp) | ARP | [28-byte codec round trip](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Codec.antt), [indexed cache equivalence](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Indexed.antt#L85-L88) · [45 obligations](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md#obligations) | Verified |
 | [rattler-ip](https://github.com/glebvmx/rattler-ip) | IPv4/IPv6 | [Longest prefix match](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/specs/Search.antt), [reassembly of complete fragment sets](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/PROOFS.md#packet-and-route-proofs-through-06) | Verified |
@@ -29,7 +29,9 @@ Each status applies only to the linked properties under their stated assumptions
 <summary>Proof scope and toolchain</summary>
 
 - The six implementation studies use the [preserved Anthropic Rattle compiler](https://github.com/glebvmx/rattler/blob/d02b2e56673c5f1bb1422342b45fdbc02d642bc8/docs/ECOSYSTEM.md#built-with-rattler) (control A). Counts refer to named entries in each project's proof record.
-- The switch proofs cover VLAN membership and port isolation. STP recovery assumes stable roles and timely events. IP reassembly requires each fragment from a successful split to arrive exactly once, unchanged.
+- The switch proofs cover VLAN membership and port isolation.
+- The STP model assumes a forest and one spare link across the cut. Recovery requires stable port roles and timely events.
+- IP reassembly requires each fragment from a successful split to arrive exactly once, unchanged.
 - **Partial** · For [variable-width ARP](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md?plain=1#L69), AnTT checks sizes and field boundaries. The general round trip has test coverage only.
 
 </details>

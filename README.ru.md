@@ -17,7 +17,7 @@
 | Проект | Область | Проверенные свойства | Статус |
 | --- | --- | --- | --- |
 | [rattler-switch](https://github.com/glebvmx/rattler-switch) | Ethernet | [По одной копии на каждый разрешённый порт](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/bridge/proofs/Pipeline.antt#L265-L332) · [16 базовых свойств](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/PROOFS.md) | Verified |
-| [rattler-stp](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Ацикличность и восстановление связи при обрыве одного канала](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
+| [rattler-stp](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Ацикличность и условия восстановления связи при обрыве одного ребра дерева](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
 | [rattler-lean](https://github.com/glebvmx/rattler-lean) | Статический STP | [Оценка сходимости](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/docs/theorem.md) в [Lean 4](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/lean/STP/Proof.lean#L97-L116) и [AnTT](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/antt/src/Proof.antt#L79-L91) | Verified |
 | [rattler-arp](https://github.com/glebvmx/rattler-arp) | ARP | [Обратимость 28-байтного кодека](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Codec.antt), [эквивалентность кеша с индексом и без него](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Indexed.antt#L85-L88) · [45 обязательств](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md#obligations) | Verified |
 | [rattler-ip](https://github.com/glebvmx/rattler-ip) | IPv4/IPv6 | [Поиск самого длинного префикса](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/specs/Search.antt), [сборка полного набора фрагментов](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/PROOFS.md#packet-and-route-proofs-through-06) | Verified |
@@ -29,7 +29,9 @@
 <summary>Границы доказательств и инструменты</summary>
 
 - Для проверки шести реализаций использован [исходный компилятор Rattle от Anthropic](https://github.com/glebvmx/rattler/blob/d02b2e56673c5f1bb1422342b45fdbc02d642bc8/docs/ECOSYSTEM.md#built-with-rattler) (control A). Числа в таблице соответствуют именованным пунктам в отчётах проектов.
-- Для коммутатора доказаны ограничения VLAN и изоляция портов. Восстановление связности в STP предполагает стабильные роли и своевременную обработку событий. Для сборки IP-пакета каждый фрагмент после успешного разбиения должен прийти ровно один раз и без изменений.
+- Для коммутатора доказаны ограничения VLAN и изоляция портов.
+- В модели STP после обрыва остаётся лес с одним резервным каналом между разделёнными компонентами. Для восстановления связи нужны стабильные роли портов и своевременная обработка событий.
+- Для сборки IP-пакета каждый фрагмент после успешного разбиения должен прийти ровно один раз и без изменений.
 - **Partial** · Для [ARP с полями переменной длины](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md?plain=1#L69) AnTT проверяет размеры и границы полей. Обратимость кодека в общем случае проверялась только тестами.
 
 </details>
