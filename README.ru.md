@@ -7,7 +7,7 @@
 
 ## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
 
-Rattler — независимый форк [языка Rattle от Anthropic](https://github.com/anthropics/rattle). Направления исследований — системное программирование, формальная проверка обработки пакетов с помощью AnTT и возможная интеграция с [HOP NOS](https://glebvmx.github.io/ru/projects/hop-nos/).
+Rattler — независимый форк [языка Rattle от Anthropic](https://github.com/anthropics/rattle). Направления исследований — системное программирование, формальная проверка обработки пакетов с помощью AnTT и планируемая интеграция сетевых библиотек с Rattler NOS.
 
 [Руководство по языку](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Верификация](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [История форка](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
 
