@@ -1,6 +1,6 @@
 # ![Gleb Orlioglo · Senior SRE & Platform Engineer](assets/network.svg)
 
-[Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](README.ru.md)
+[Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/)
 
 Gleb Orlioglo — **Senior SRE, Platform Engineer** and Qedran maintainer.<br>
 Operating systems, networking and virtualization.
@@ -54,7 +54,7 @@ Each status applies only to the linked properties under their stated assumptions
 <a href="https://github.com/glebvmx/llm-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/llm-bench-dark.svg"><img src="assets/projects/llm-bench-light.svg" width="390" alt="LLM Bench — Evaluate models on infrastructure tasks with automated validators."></picture></a>
 </p>
 
-**CTX docs** &nbsp; [EN](https://glebvmx.github.io/ctx/docs/) · [RU](https://glebvmx.github.io/ctx/ru/docs/) &nbsp; &nbsp; **GitLab backup guide** &nbsp; [EN](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md) · [RU](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.ru.md)
+**CTX docs** &nbsp; [EN](https://glebvmx.github.io/ctx/docs/) &nbsp; &nbsp; **GitLab backup guide** &nbsp; [EN](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md)
 
 <details>
 <summary>Demos, architecture and benchmarks</summary>
@@ -71,12 +71,12 @@ Each status applies only to the linked properties under their stated assumptions
 
 ## Articles
 
-- [Why Rattle decoded a repetitive LZ4 block 9.7× faster](https://glebvmx.github.io/articles/rattle-lz4-forwarding/) · [RU](https://glebvmx.github.io/ru/articles/rattle-lz4-forwarding/)
-- [How a 56-byte gap changed LZ4 decoding in Blood](https://glebvmx.github.io/articles/blood-lz4/) · [RU](https://glebvmx.github.io/ru/articles/blood-lz4/)
-- [Strict LZ4 decoding, an interactive walkthrough](https://glebvmx.github.io/articles/rattle-strict-lz4/) · [RU](https://glebvmx.github.io/ru/articles/rattle-strict-lz4/)
-- [One buffer, many LZ4 blocks](https://glebvmx.github.io/articles/rattle-decode-into/) · [RU](https://glebvmx.github.io/ru/articles/rattle-decode-into/)
-- [Persistent context for AI agents](https://glebvmx.github.io/articles/why-ctx/) · [RU](https://glebvmx.github.io/ru/articles/why-ctx/)
-- [Evaluating LLMs on infrastructure tasks](https://glebvmx.github.io/articles/evaluating-llms/) · [RU](https://glebvmx.github.io/ru/articles/evaluating-llms/)
+- [Why Rattle decoded a repetitive LZ4 block 9.7× faster](https://glebvmx.github.io/articles/rattle-lz4-forwarding/)
+- [How a 56-byte gap changed LZ4 decoding in Blood](https://glebvmx.github.io/articles/blood-lz4/)
+- [Strict LZ4 decoding, an interactive walkthrough](https://glebvmx.github.io/articles/rattle-strict-lz4/)
+- [One buffer, many LZ4 blocks](https://glebvmx.github.io/articles/rattle-decode-into/)
+- [Persistent context for AI agents](https://glebvmx.github.io/articles/why-ctx/)
+- [Evaluating LLMs on infrastructure tasks](https://glebvmx.github.io/articles/evaluating-llms/)
 
 ## Forks
 
