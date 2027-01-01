@@ -26,10 +26,10 @@ Each status applies only to the linked properties under their stated assumptions
 | --- | --- | --- | --- |
 | [Switch](https://github.com/glebvmx/rattler-switch) | Ethernet | [One copy per eligible port](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/bridge/proofs/Pipeline.antt#L265-L332) · [16 core properties](https://github.com/glebvmx/rattler-switch/blob/fc489b89c1743c26d6d8993af1f19496a25aa110/PROOFS.md) | Verified |
 | [STP](https://github.com/glebvmx/rattler-stp) | STP/RSTP | [Acyclicity and conditional recovery after one tree link fails](https://github.com/glebvmx/rattler-stp/blob/d36007bd3e5a797e890fcc9c6672adee6c872787/PROOFS.md#conditional-recovery) | Verified |
-| [STP proofs](https://github.com/glebvmx/rattler-lean) | Static STP | [Convergence bound](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/docs/theorem.md) in [Lean 4](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/lean/STP/Proof.lean#L97-L116) and [AnTT](https://github.com/glebvmx/rattler-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/antt/src/Proof.antt#L79-L91) | Verified |
+| [STP proofs](https://github.com/glebvmx/stp-lean) | Static STP | [Convergence bound](https://github.com/glebvmx/stp-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/docs/theorem.md) in [Lean 4](https://github.com/glebvmx/stp-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/lean/STP/Proof.lean#L97-L116) and [AnTT](https://github.com/glebvmx/stp-lean/blob/744059234d12c67db95a933be5cd2a589577a6d8/antt/src/Proof.antt#L79-L91) | Verified |
 | [ARP](https://github.com/glebvmx/rattler-arp) | ARP | [28-byte codec round trip](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Codec.antt), [indexed cache equivalence](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/proofs/Indexed.antt#L85-L88) · [45 obligations](https://github.com/glebvmx/rattler-arp/blob/4a516abf34fe4b6f30ab2488296ebcd3af2a7ad6/PROOFS.md#obligations) | Verified |
-| [IP Prefix](https://github.com/glebvmx/rattler-ip) | IPv4/IPv6 | [Longest prefix match](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/specs/Search.antt), [reassembly of complete fragment sets](https://github.com/glebvmx/rattler-ip/blob/611a1ca292c5351f62732418ceba5be52feb767c/PROOFS.md#packet-and-route-proofs-through-06) | Verified |
-| [ACL Engine](https://github.com/glebvmx/rattle-acl-engine) | IPv4 ACL | [Policy coverage and counterexamples](https://github.com/glebvmx/rattle-acl-engine/blob/2db62532f3745fd6a5d6f7f42ecd013114816cdd/checks/proofs/Coverage.antt#L259-L277) | Verified |
+| [IP Prefix](https://github.com/glebvmx/ip-prefix) | IPv4/IPv6 | [Longest prefix match](https://github.com/glebvmx/ip-prefix/blob/611a1ca292c5351f62732418ceba5be52feb767c/specs/Search.antt), [reassembly of complete fragment sets](https://github.com/glebvmx/ip-prefix/blob/611a1ca292c5351f62732418ceba5be52feb767c/PROOFS.md#packet-and-route-proofs-through-06) | Verified |
+| [ACL Engine](https://github.com/glebvmx/acl-engine) | IPv4 ACL | [Policy coverage and counterexamples](https://github.com/glebvmx/acl-engine/blob/2db62532f3745fd6a5d6f7f42ecd013114816cdd/checks/proofs/Coverage.antt#L259-L277) | Verified |
 | [LZ4 decoder](https://github.com/glebvmx/rattle-rnd) | LZ4 | [Strict decoding rules](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/specs/Trace.antt#L274-L314), [model equivalence with 0.1.4](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/docs/VERIFICATION.md#compatibility-with-014) | Verified |
 
 <details>
@@ -62,9 +62,9 @@ Each status applies only to the linked properties under their stated assumptions
 - CLAVIRT · [Read-only demo](https://github.com/glebvmx/clavirt#try-the-project) · [Terraform example](https://glebvmx.github.io/projects/clavirt/#managed-services)
 - HOP NOS · [System architecture](https://glebvmx.github.io/projects/hop-nos/#architecture)
 - blood-lz4 · [Comparative benchmarks](https://github.com/glebvmx/blood-lz4/blob/main/results/v0.1.2/matrix/summary.md)
-- STP proofs · [Verification benchmarks](https://github.com/glebvmx/rattler-lean/blob/main/results/v0.1.0/summary.md)
+- STP proofs · [Verification benchmarks](https://github.com/glebvmx/stp-lean/blob/main/results/v0.1.0/summary.md)
 - LZ4 decoder · [Reproduce the benchmarks](https://github.com/glebvmx/rattle-rnd/blob/main/docs/BENCHMARKS.md)
-- ACL Engine · [Scaling experiments](https://github.com/glebvmx/rattle-acl-engine/blob/main/docs/scaling.md)
+- ACL Engine · [Scaling experiments](https://github.com/glebvmx/acl-engine/blob/main/docs/scaling.md)
 - LLM Bench · [Sample report](https://glebvmx.github.io/llm-bench/sample-report.html)
 
 </details>
