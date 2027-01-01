@@ -2,16 +2,23 @@
 
 [Сайт](https://glebvmx.github.io/ru/) · [Проекты](https://glebvmx.github.io/ru/projects/) · [Статьи](https://glebvmx.github.io/ru/articles/) · [Обо мне](https://glebvmx.github.io/ru/about/) · [English](https://github.com/glebvmx)
 
-Глеб Орлиогло — **Senior SRE, платформенный инженер** и мейнтейнер Rattler.<br>
+Глеб Орлиогло — **Senior SRE, платформенный инженер** и мейнтейнер Qedran.<br>
 Операционные системы, сети и виртуализация.
 
-## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
+## [Qedran](https://github.com/glebvmx/rattler)
 
-Rattler — независимый форк [языка Rattle от Anthropic](https://github.com/anthropics/rattle). Направления исследований — системное программирование, формальная проверка обработки пакетов с помощью AnTT и планируемая интеграция сетевых библиотек с Rattler NOS.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qedran-horizontal-dark.svg">
+  <img src="assets/qedran-horizontal-light.svg" width="360" alt="QEDRAN — Quod Erat Demonstrandum.">
+</picture>
+
+**Designed for AI. Verified by mathematics.**
+
+Qedran — независимый исследовательский язык системного программирования для ИИ-агентов, основанный на [Rattle от Anthropic](https://github.com/anthropics/rattle). Проект не связан с Anthropic официально. AnTT проверяет доказательства отдельных свойств при заданных допущениях. Корректность всего компилятора остаётся открытым вопросом. Планируем использовать сетевые библиотеки в Qedran NOS.
 
 [Руководство по языку](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Верификация](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [История форка](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
 
-### Проекты на Rattler — формальная верификация
+### Проекты на Qedran — формальная верификация
 
 Статус относится только к указанным свойствам при описанных в доказательствах условиях.
 

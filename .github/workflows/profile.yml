@@ -1,0 +1,31 @@
+name: Profile
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check both profile translations and logo variants
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          for doc in README.md README.ru.md; do
+            grep -Fq 'Designed for AI. Verified by mathematics.' "$doc"
+            grep -Fq 'Quod Erat Demonstrandum.' "$doc"
+            for mode in light dark; do
+              logo="assets/qedran-horizontal-$mode.svg"
+              grep -Fq "$logo" "$doc"
+              grep -Fq 'Quod Erat Demonstrandum.' "$logo"
+            done
+          done
