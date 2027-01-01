@@ -2,16 +2,23 @@
 
 [Website](https://glebvmx.github.io/) · [Projects](https://glebvmx.github.io/projects/) · [Articles](https://glebvmx.github.io/articles/) · [About](https://glebvmx.github.io/about/) · [Русский](README.ru.md)
 
-Gleb Orlioglo — **Senior SRE, Platform Engineer** and Rattler maintainer.<br>
+Gleb Orlioglo — **Senior SRE, Platform Engineer** and Qedran maintainer.<br>
 Operating systems, networking and virtualization.
 
-## <img src="assets/rattler.png" width="64" align="center" alt=""> [Rattler Lang](https://github.com/glebvmx/rattler)
+## [Qedran](https://github.com/glebvmx/rattler)
 
-Rattler is an independent fork of [Anthropic’s Rattle](https://github.com/anthropics/rattle). Research areas include systems programming, formal verification of packet processing with AnTT and planned integration of the networking libraries with Rattler NOS.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qedran-horizontal-dark.svg">
+  <img src="assets/qedran-horizontal-light.svg" width="360" alt="QEDRAN — Quod Erat Demonstrandum.">
+</picture>
+
+**Designed for AI. Verified by mathematics.**
+
+Qedran is an independent research language for systems programming with AI agents, derived from [Anthropic’s Rattle](https://github.com/anthropics/rattle). It has no official affiliation with Anthropic. AnTT checks proofs of specific properties under stated assumptions. Full compiler correctness remains open. The networking libraries target future integration with Qedran NOS.
 
 [Language guide](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Verification](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md) · [Fork history](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
 
-### Built with Rattler — Formal Verification
+### Built with Qedran — Formal Verification
 
 Each status applies only to the linked properties under their stated assumptions.
 
