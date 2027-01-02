@@ -1,0 +1,37 @@
+<body>
+<script>
+const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+const bytes = Uint8Array.from(atob(document.getElementById('md').textContent), c => c.charCodeAt(0))
+const markdown = new TextDecoder().decode(bytes)
+const checks = [320, 390, 860].map(width => new Promise(resolve => {
+  const frame = document.createElement('iframe')
+  frame.width = width
+  frame.height = 900
+  frame.setAttribute('sandbox', 'allow-same-origin')
+  frame.srcdoc = `<!doctype html><meta charset="utf-8"><style>
+    :root { color-scheme: light dark }
+    body { font: 16px/1.5 system-ui; margin: 16px; overflow-wrap: anywhere }
+    img { max-width: 100%; height: auto }
+  </style>${markdown}`
+  frame.onload = () => {
+    const doc = frame.contentDocument
+    const root = doc.documentElement
+    const sections = [...doc.querySelectorAll('h2')].map(h => h.textContent)
+    const images = [...doc.images]
+    const ok = root.scrollWidth <= root.clientWidth &&
+      doc.querySelector('h1 img[src="assets/network.svg"]') &&
+      sections[0] === 'Areas of expertise' && sections[1] === 'Research interests' &&
+      doc.querySelectorAll('h2 + ul')[0]?.children.length === 7 &&
+      doc.querySelectorAll('h2 + ul')[1]?.children.length === 4 &&
+      doc.querySelectorAll('details a').length > 0 &&
+      [...doc.links].every(a => a.protocol === 'https:') &&
+      images.length === 9 && images.every(img => img.alt && img.complete && img.naturalWidth &&
+        (img.closest('h1') || img.currentSrc.endsWith('-' + theme + '.svg')))
+    resolve(Boolean(ok))
+  }
+  document.body.appendChild(frame)
+}))
+Promise.all(checks).then(results => {
+  document.body.dataset.profile = theme + '-' + (results.every(Boolean) ? 'ok' : results.join('-'))
+})
+</script>
