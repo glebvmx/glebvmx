@@ -27,7 +27,8 @@ const checks = [320, 390, 860].map(width => new Promise(resolve => {
       [...doc.links].every(a => a.protocol === 'https:') &&
       images.length === 9 && images.every(img => img.alt && img.complete && img.naturalWidth &&
         (img.closest('h1') || img.currentSrc.endsWith('-' + theme + '.svg')))
-    resolve(Boolean(ok))
+    doc.querySelector('details')?.setAttribute('open', '')
+    resolve(Boolean(ok && root.scrollWidth <= root.clientWidth))
   }
   document.body.appendChild(frame)
 }))

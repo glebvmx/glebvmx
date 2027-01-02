@@ -47,7 +47,7 @@
 </p>
 
 - **Ork** assigns tasks to coding agents and routes changes to a separate reviewer. The team can follow handoffs in chat.
-- **[CTX](https://github.com/glebvmx/ctx)** stores project decisions in PostgreSQL. Each citation points to specific lines in a Git revision. [CTX docs](https://glebvmx.github.io/ctx/docs/)
+- **[CTX](https://github.com/glebvmx/ctx)** stores project decisions in PostgreSQL. Each citation points to specific lines in a Git revision. [CTX docs](https://glebvmx.github.io/ctx/docs/) · [PostgreSQL restore drill](https://github.com/glebvmx/glebvmx/blob/main/docs/postgresql-restore-ctx/restore-drill.sh)
 
 ## Systems programming and language research
 
