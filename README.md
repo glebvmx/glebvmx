@@ -15,9 +15,9 @@ I’m Gleb Orlioglo, a **Senior SRE & Platform Engineer**. I work on Linux virtu
 
 I maintain Qedran, a systems programming language for AI agents. [Try the packet forwarding example](https://qedran.dev/#example) to see when a router should drop a packet. AnTT checks proofs of specific properties under stated assumptions. Full compiler correctness remains open.
 
-[Language source](https://github.com/glebvmx/rattler) · [Language guide](https://github.com/glebvmx/rattler/blob/main/rattle/docs/GUIDE.md) · [Verification](https://github.com/glebvmx/rattler/blob/main/VERIFICATION.md)
+[Language source](https://qedran.dev/source) · [Language guide](https://qedran.dev/guide) · [Verification](https://qedran.dev/verification)
 
-Qedran is an independent project derived from [Anthropic’s Rattle](https://github.com/anthropics/rattle). It has no official affiliation with Anthropic. [Source and attribution](https://github.com/glebvmx/rattler/blob/main/UPSTREAM.md)
+Qedran is an independent project derived from [Anthropic’s Rattle](https://github.com/anthropics/rattle). It has no official affiliation with Anthropic. [Source and attribution](https://qedran.dev/upstream)
 
 ## Networking and verification
 
@@ -39,7 +39,7 @@ Each link identifies a specific property and the revision used to check it.
 - [ACL Engine](https://github.com/glebvmx/acl-engine) · [Policy coverage and counterexamples](https://github.com/glebvmx/acl-engine/blob/2db62532f3745fd6a5d6f7f42ecd013114816cdd/checks/proofs/Coverage.antt#L259-L277)
 - [LZ4 decoder](https://github.com/glebvmx/rattle-rnd) · [Strict decoding rules](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/specs/Trace.antt#L274-L314), [model equivalence with 0.1.4](https://github.com/glebvmx/rattle-rnd/blob/c7f364cad6d2a035d8598826878709864da002af/docs/VERIFICATION.md#compatibility-with-014)
 
-- The six implementation studies use the [preserved upstream compiler](https://github.com/glebvmx/rattler/blob/d02b2e56673c5f1bb1422342b45fdbc02d642bc8/docs/ECOSYSTEM.md#built-with-rattler) (control A). The STP comparison uses Lean 4 and AnTT.
+- The six implementation studies use the [preserved upstream compiler](https://qedran.dev/source/d02b2e56673c5f1bb1422342b45fdbc02d642bc8/docs/ECOSYSTEM.md) (control A). The STP comparison uses Lean 4 and AnTT.
 - The switch proofs cover VLAN membership and port isolation.
 - The STP model assumes a forest and one spare link across the cut. Recovery requires stable port roles and timely events.
 - IP reassembly requires each fragment from a successful split to arrive exactly once, unchanged.
