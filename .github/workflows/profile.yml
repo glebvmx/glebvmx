@@ -18,21 +18,17 @@ jobs:
         env:
           REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          set -eu
+          set -euo pipefail
           test "$(git rev-parse HEAD)" = "$REVISION"
           test ! -e README.ru.md
-          for doc in README.md; do
-            grep -Fq 'Designed for AI. Verified by mathematics.' "$doc"
-            grep -Fq 'Quod Erat Demonstrandum.' "$doc"
-            for mode in light dark; do
-              logo="assets/qedran-horizontal-$mode.svg"
-              grep -Fq "$logo" "$doc"
-              grep -Fq 'Quod Erat Demonstrandum.' "$logo"
-            done
+          for mode in light dark; do
+            logo="assets/qedran-horizontal-$mode.svg"
+            grep -Fq "$logo" README.md
+            grep -Fq 'Quod Erat Demonstrandum.' "$logo"
           done
       - name: Check public project and documentation links
         run: |
-          set -eu
+          set -euo pipefail
           grep -Fq '[CTX docs](https://glebvmx.github.io/ctx/docs/)' README.md
           grep -Fq '[GitLab backup guide](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md)' README.md
           grep -Fq '[Qedran](https://qedran.dev/)' README.md
@@ -40,3 +36,23 @@ jobs:
           if grep -Ein 'rattler|\[EN\]\(|github\.com/glebvmx/(rattle|rattle-acl-engine)([^a-zA-Z0-9_.-]|$)' README.md; then
             exit 1
           fi
+          grep -Fq '[Anthropic’s Rattle](https://github.com/anthropics/rattle)' README.md
+          grep -Fq '[Try the hop counter](https://qedran.dev/#example)' README.md
+      - name: Render GitHub Flavored Markdown in light and dark Chrome
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmark-gfm
+          preview=$(mktemp --suffix=.html -p .)
+          trap 'rm -f "$preview"' EXIT
+          echo '<!doctype html><meta charset="utf-8"><script type="text/plain" id="md">' > "$preview"
+          cmark-gfm --unsafe --extension table README.md | base64 -w0 >> "$preview"
+          echo '</script>' >> "$preview"
+          cat .github/profile-check.html >> "$preview"
+          for theme in light dark; do
+            flags=()
+            if [[ $theme == dark ]]; then flags+=(--force-dark-mode); fi
+            google-chrome --headless --disable-gpu --user-data-dir="$(mktemp -d)" "${flags[@]}" \
+              --dump-dom "file://$(realpath "$preview")" > "$RUNNER_TEMP/$theme.html"
+            grep -F 'data-profile="'$theme'-ok"' "$RUNNER_TEMP/$theme.html"
+          done

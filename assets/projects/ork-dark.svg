@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="166" viewBox="-5 -6 400 166" role="img" aria-labelledby="title description" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <title id="title">Ork — Agent orchestration</title>
+  <desc id="description">Coordinate work, reviews and chat across engineering agents.</desc>
+  <rect x=".5" y=".5" width="389" height="153" rx="11" fill="#101924" stroke="#30363d"/>
+  <path d="M295 16h80m-80 16h80m-80 16h80m-80 16h80m-80 16h80M303 8v80M319 8v80M335 8v80M351 8v80M367 8v80" stroke="#78bbff" opacity=".09"/>
+  <path transform="translate(311 20)" stroke="#78bbff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 4h14v10H17zM24 14v9M9 31v-8h30v8M3 31h12v10H3zM33 31h12v10H33z"/>
+  <text x="22" y="31" font-family="ui-monospace, 'SF Mono', Consolas, monospace" font-weight="600" font-size="11.5" letter-spacing="1.1" fill="#78bbff">AGENT ORCHESTRATION</text>
+  <text x="21" y="66" font-weight="650" font-size="22" fill="#eff7ff">Ork</text>
+  <text font-size="15.5" fill="#c4d2e1" x="22" y="101">Coordinate work, reviews and chat<tspan x="22" dy="22">across engineering agents.</tspan></text>
+</svg>
