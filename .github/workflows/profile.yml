@@ -36,7 +36,7 @@ jobs:
           grep -Fq '[CTX docs](https://glebvmx.github.io/ctx/docs/)' README.md
           grep -Fq '[GitLab backup guide](https://github.com/glebvmx/gitlab-restic-drive/blob/main/README.md)' README.md
           grep -Fq '[Qedran](https://qedran.dev/)' README.md
-          grep -Fq '[Language source](https://github.com/glebvmx/rattler)' README.md
-          if grep -En '\[EN\]\(|github\.com/glebvmx/(rattle|rattler-(arp|switch|ip|stp|lean)|rattle-acl-engine)([^a-zA-Z0-9_.-]|$)' README.md; then
+          grep -Fq '[Language source](https://qedran.dev/source)' README.md
+          if grep -Ein 'rattler|\[EN\]\(|github\.com/glebvmx/(rattle|rattle-acl-engine)([^a-zA-Z0-9_.-]|$)' README.md; then
             exit 1
           fi
